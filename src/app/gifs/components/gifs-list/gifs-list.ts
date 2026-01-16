@@ -1,0 +1,16 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { GifsListItem } from "./gifs-list-item/gifs-list-item";
+import { Gif } from '../../interfaces/gif.interface';
+
+
+@Component({
+  selector: 'app-gifs-list',
+  imports: [GifsListItem],
+  templateUrl: './gifs-list.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class GifsList {
+
+   gifs = input.required<Gif[]>();
+
+}
