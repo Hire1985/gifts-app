@@ -60,4 +60,7 @@ export class GifsServices {
 
   //   })
    }
+   getHistoryGifs(query: string): Gif[] {
+    return this.searchHistory()[query] ?? []
+   }
 }

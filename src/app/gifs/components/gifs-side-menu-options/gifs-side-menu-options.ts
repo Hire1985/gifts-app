@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from "@angular/router";
+import { GifsServices } from '../../services/gifs.services';
 
 interface MenuOption {
   label: string;
@@ -15,6 +16,9 @@ interface MenuOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GifsSideMenuOptions {
+
+  gifsServices = inject(GifsServices);
+
 
   menuOptions: MenuOption[] = [
     {
